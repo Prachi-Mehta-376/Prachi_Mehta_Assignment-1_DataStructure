@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, temp;
+    cout << "Enter the number of elements: ";
+    cin >> n;
+    int arr[n];
+
+    cout << "Enter the elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    // Bubble sort
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Sorted unique elements:\n";
+    for (int i = 0; i < n; i++) {
+        if (i > 0 && arr[i] == arr[i - 1]) {
+            continue; // skip duplicates
+        }
+        cout << arr[i] << "\n";
+    }
+
+    return 0;
+}
